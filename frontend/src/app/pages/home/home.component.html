@@ -1,0 +1,140 @@
+<!-- Hero Section -->
+<div class="hero-section">
+  <div class="hero-content">
+    <div class="hero-icon">
+      <i class="fas fa-heartbeat"></i>
+    </div>
+    <h1 class="hero-title">MedApp</h1>
+    <p class="hero-subtitle">Système de gestion médical professionnel et sécurisé</p>
+    <div class="hero-buttons">
+      <a routerLink="/medecins" class="btn btn-light btn-lg">
+        <i class="fas fa-user-md"></i> Consulter les médecins
+      </a>
+      <a routerLink="/patients" class="btn btn-success btn-lg">
+        <i class="fas fa-users"></i> Voir les patients
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Feature Cards Section -->
+<div class="features-section" *ngIf="!loading">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Gestion des médecins -->
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-user-md"></i>
+          </div>
+          <h3 class="feature-title">Gestion des médecins</h3>
+          <p class="feature-description">Gérez facilement les profils des médecins, leurs spécialités et leurs patients assignés.</p>
+        </div>
+      </div>
+
+      <!-- Gestion des patients -->
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3 class="feature-title">Gestion des patients</h3>
+          <p class="feature-description">Enregistrez et suivez les informations complètes des patients avec leurs images médicales.</p>
+        </div>
+      </div>
+
+      <!-- Rapports médicaux -->
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-file-medical"></i>
+          </div>
+          <h3 class="feature-title">Rapports médicaux</h3>
+          <p class="feature-description">Créez et modifiez les rapports médicaux pour chaque patient de manière sécurisée.</p>
+        </div>
+      </div>
+
+      <!-- Images médicales -->
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-image"></i>
+          </div>
+          <h3 class="feature-title">Images médicales</h3>
+          <p class="feature-description">Stockez et consultez les images médicales de vos patients en toute sécurité.</p>
+        </div>
+      </div>
+
+      <!-- Sécurité HIPAA -->
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-lock"></i>
+          </div>
+          <h3 class="feature-title">Sécurité HIPAA</h3>
+          <p class="feature-description">Système conforme aux normes HIPAA pour la protection des données médicales.</p>
+        </div>
+      </div>
+
+      <!-- Responsive Design -->
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3 class="feature-title">Responsive Design</h3>
+          <p class="feature-description">Interface accessible sur tous les appareils - ordinateurs, tablettes et téléphones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Stats Section -->
+<div class="stats-section" *ngIf="!loading">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-value">100%</div>
+        <div class="stat-name">Sécurisé</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">24/7</div>
+        <div class="stat-name">Disponible</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">HIPAA</div>
+        <div class="stat-name">Conforme</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">Pro</div>
+        <div class="stat-name">Grade</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA Section -->
+<div class="cta-section" *ngIf="!loading">
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-icon">
+        <i class="fas fa-heart"></i>
+      </div>
+      <h2 class="cta-title">Prêt à commencer ?</h2>
+      <p class="cta-description">Accédez à la gestion complète de vos médecins et patients en quelques clics.</p>
+      <a routerLink="/patients" class="btn btn-primary btn-lg">
+        <i class="fas fa-arrow-right"></i> Accéder à l'application
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Loading Spinner -->
+<div class="mt-4" *ngIf="loading">
+  <div class="text-center">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+</div>

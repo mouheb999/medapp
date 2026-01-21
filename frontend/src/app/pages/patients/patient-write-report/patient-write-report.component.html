@@ -1,0 +1,110 @@
+<div class="page-header">
+  <h1 class="page-title">
+    <i class="fas fa-file-medical"></i>
+    Rédiger un rapport médical
+  </h1>
+  <a routerLink="/patients/{{ patientId }}" class="btn btn-secondary">
+    <i class="fas fa-arrow-left"></i> Retour
+  </a>
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-danger">
+  <i class="fas fa-exclamation-circle"></i>
+  <span>{{ errorMessage }}</span>
+</div>
+
+<div *ngIf="successMessage" class="alert alert-success">
+  <i class="fas fa-check-circle"></i>
+  <span>{{ successMessage }}</span>
+</div>
+
+<div *ngIf="!loading && patient" class="row">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">Patient: {{ patient.nom }}</h5>
+      </div>
+      <div class="card-body">
+        <div class="patient-info mb-4">
+          <div class="row">
+            <div class="col-md-6">
+              <p><strong>Âge:</strong> {{ patient.age }} ans</p>
+            </div>
+            <div class="col-md-6">
+              <p><strong>Médecin:</strong> {{ patient.medecin?.nom || 'Non assigné' }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reportTextarea" class="form-label">
+            <strong>Rapport médical</strong>
+          </label>
+          <textarea
+            id="reportTextarea"
+            [(ngModel)]="reportText"
+            class="form-control"
+            rows="12"
+            placeholder="Entrez le rapport médical détaillé du patient..."
+            [disabled]="saving"
+          ></textarea>
+          <small class="form-text text-muted d-block mt-2">
+            Décrivez l'état du patient, les symptômes, le diagnostic et les recommandations de traitement.
+          </small>
+        </div>
+      </div>
+      <div class="card-footer bg-light">
+        <div class="action-buttons">
+          <button
+            (click)="saveReport()"
+            class="btn btn-primary"
+            [disabled]="saving"
+          >
+            <i class="fas fa-save"></i>
+            {{ saving ? 'Enregistrement...' : 'Enregistrer le rapport' }}
+          </button>
+          <button
+            (click)="cancel()"
+            class="btn btn-secondary"
+            [disabled]="saving"
+          >
+            <i class="fas fa-times"></i> Annuler
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-header">
+        <h6 class="mb-0">Informations du patient</h6>
+      </div>
+      <div class="card-body">
+        <div *ngIf="patient.imagePath" class="mb-3">
+          <img
+            [src]="'http://localhost:9090/api/files/uploads/' + patient.imagePath"
+            class="img-fluid rounded"
+            alt="Image médicale"
+          />
+        </div>
+        <div *ngIf="!patient.imagePath" class="no-image mb-3">
+          <i class="fas fa-image"></i>
+        </div>
+        <p><strong>Nom:</strong> {{ patient.nom }}</p>
+        <p><strong>Âge:</strong> {{ patient.age }} ans</p>
+        <p *ngIf="patient.medecin">
+          <strong>Médecin:</strong> Dr. {{ patient.medecin.nom }}
+          <br />
+          <small class="text-muted">{{ patient.medecin.specialite }}</small>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="text-center mt-4">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Chargement...</span>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+
+  .btn {
+    flex: 1;
+  }
+}
+
+.is-invalid {
+  border-color: var(--danger-red);
+}

@@ -1,0 +1,31 @@
+# Backend (Spring Boot)
+/backend/target/
+/backend/.mvn/wrapper/maven-wrapper.jar
+/backend/uploads/
+
+# Frontend (Angular)
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.angular/
+/frontend/out-tsc/
+/frontend/tmp/
+/frontend/.cache/
+
+# IDE / editor
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# OS / logs / temp
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.temp
+
+# Archives
+*.zip
+*.tar
+*.gz

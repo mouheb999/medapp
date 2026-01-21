@@ -1,0 +1,76 @@
+<div *ngIf="successMessage" class="alert alert-success">
+  <i class="fas fa-check-circle"></i>
+  <span>{{ successMessage }}</span>
+</div>
+<div *ngIf="errorMessage" class="alert alert-danger">
+  <i class="fas fa-exclamation-circle"></i>
+  <span>{{ errorMessage }}</span>
+</div>
+
+<div class="page-header">
+  <h1 class="page-title">
+    <i class="fas fa-user-md"></i>
+    Médecins
+  </h1>
+  <a routerLink="/medecins/add" class="btn btn-primary">
+    <i class="fas fa-plus"></i> Ajouter un médecin
+  </a>
+</div>
+
+<div *ngIf="!loading && medecins.length > 0" class="doctor-grid">
+  <div *ngFor="let m of medecins" class="doctor-card">
+    <div class="doctor-card-header">
+      <div class="doctor-name">
+        <i class="fas fa-user-circle"></i>
+        <span>{{ m.nom }}</span>
+      </div>
+      <div class="doctor-specialty">
+        <i class="fas fa-stethoscope"></i>
+        <span>{{ m.specialite }}</span>
+      </div>
+    </div>
+    <div class="doctor-card-body">
+      <div class="doctor-stats">
+        <div class="stat">
+          <i class="fas fa-users"></i>
+          <span>{{ m.patientCount || 0 }} patient(s)</span>
+        </div>
+      </div>
+      <div class="doctor-actions">
+        <a
+          [routerLink]="['/medecins', m.id, 'patients']"
+          class="btn btn-secondary btn-sm"
+        >
+          <i class="fas fa-list"></i> Voir patients
+        </a>
+        <a
+          [routerLink]="['/medecins', m.id, 'edit']"
+          class="btn btn-primary btn-sm"
+        >
+          <i class="fas fa-edit"></i> Modifier
+        </a>
+        <button
+          (click)="deleteMedecin(m.id)"
+          class="btn btn-danger btn-sm"
+        >
+          <i class="fas fa-trash"></i> Supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!loading && medecins.length === 0" class="empty-state">
+  <i class="fas fa-user-md"></i>
+  <h3>Aucun médecin enregistré</h3>
+  <p>Commencez par ajouter un médecin à la base de données.</p>
+  <a routerLink="/medecins/add" class="btn btn-primary mt-3">
+    <i class="fas fa-plus"></i> Ajouter un médecin
+  </a>
+</div>
+
+<div *ngIf="loading" class="text-center mt-4">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Chargement...</span>
+  </div>
+</div>

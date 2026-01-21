@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un patient - MedApp</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0066CC;
+            --primary-dark: #1e5a96;
+            --secondary-teal: #00A8CC;
+            --success-green: #22C55E;
+            --danger-red: #EF4444;
+            --light-gray: #F5F5F5;
+            --dark-gray: #2D2D2D;
+            --border-color: #E5E7EB;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-dark) 100%);
+            box-shadow: var(--shadow-md);
+            border-bottom: 3px solid var(--secondary-teal);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white !important;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            margin: 0 0.5rem;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+        }
+
+        .main-content {
+            padding: 2rem;
+            background-color: var(--light-gray);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+            border-top: 3px solid var(--primary-blue);
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .form-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-title i {
+            color: var(--secondary-teal);
+        }
+
+        .form-subtitle {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            width: 100%;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: #999;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1.5rem;
+            border: 2px dashed var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: var(--light-gray);
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .file-input-label:hover {
+            border-color: var(--primary-blue);
+            background-color: rgba(0, 102, 204, 0.05);
+            color: var(--primary-blue);
+        }
+
+        .file-input-wrapper input[type="file"] {
+            display: none;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            border-radius: 6px;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            flex: 1;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--dark-gray);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light-gray);
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .alert {
+            border: none;
+            border-radius: 6px;
+            border-left: 4px solid;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-danger {
+            background-color: rgba(239, 68, 68, 0.1);
+            border-left-color: var(--danger-red);
+            color: #7f1d1d;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1.5rem;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            .form-title {
+                font-size: 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        @media print {
+            .navbar, .form-actions {
+                display: none;
+            }
+
+            .main-content {
+                background: white;
+                padding: 0;
+            }
+
+            .form-container {
+                box-shadow: none;
+                border: 1px solid var(--border-color);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-hospital"></i>
+                <span>MedApp</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-home"></i> Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/medecins"><i class="fas fa-user-md"></i> Médecins</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/patients"><i class="fas fa-users"></i> Patients</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="form-container">
+            <div class="form-header">
+                <h1 class="form-title">
+                    <i class="fas fa-user-plus"></i>
+                    <span th:if="${patient.id == null}">Ajouter un patient</span>
+                    <span th:if="${patient.id != null}">Modifier le patient</span>
+                </h1>
+                <p class="form-subtitle" th:if="${patient.id == null}">Enregistrez un nouveau patient dans le système</p>
+                <p class="form-subtitle" th:if="${patient.id != null}">Mettez à jour les informations du patient</p>
+            </div>
+
+            <form th:if="${patient.id == null}" th:action="@{/patients/save}" method="post" enctype="multipart/form-data" th:object="${patient}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nom" class="form-label">
+                            <i class="fas fa-user"></i> Nom complet
+                        </label>
+                        <input type="text" id="nom" class="form-control" th:field="*{nom}" placeholder="Ex: Jean Martin" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age" class="form-label">
+                            <i class="fas fa-birthday-cake"></i> Âge
+                        </label>
+                        <input type="number" id="age" class="form-control" th:field="*{age}" placeholder="Ex: 45" min="0" max="150" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="medecin" class="form-label">
+                        <i class="fas fa-user-md"></i> Médecin assigné
+                    </label>
+                    <select id="medecin" class="form-select" th:field="*{medecin}" required>
+                        <option value="">-- Sélectionner un médecin --</option>
+                        <option th:each="m : ${medecins}" th:value="${m.id}" th:text="${m.nom + ' (' + m.specialite + ')'}"></option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="imageFile" class="form-label">
+                        <i class="fas fa-image"></i> Image médicale
+                    </label>
+                    <div class="file-input-wrapper">
+                        <label for="imageFile" class="file-input-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Cliquez pour télécharger une image (optionnel)</span>
+                        </label>
+                        <input type="file" id="imageFile" name="imageFile" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="/patients" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Annuler
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Enregistrer
+                    </button>
+                </div>
+            </form>
+
+            <form th:if="${patient.id != null}" th:action="@{'/patients/' + ${patient.id} + '/update'}" method="post" enctype="multipart/form-data" th:object="${patient}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nom" class="form-label">
+                            <i class="fas fa-user"></i> Nom complet
+                        </label>
+                        <input type="text" id="nom" class="form-control" th:field="*{nom}" placeholder="Ex: Jean Martin" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age" class="form-label">
+                            <i class="fas fa-birthday-cake"></i> Âge
+                        </label>
+                        <input type="number" id="age" class="form-control" th:field="*{age}" placeholder="Ex: 45" min="0" max="150" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="medecin" class="form-label">
+                        <i class="fas fa-user-md"></i> Médecin assigné
+                    </label>
+                    <select id="medecin" class="form-select" th:field="*{medecin}" required>
+                        <option value="">-- Sélectionner un médecin --</option>
+                        <option th:each="m : ${medecins}" th:value="${m.id}" th:text="${m.nom + ' (' + m.specialite + ')'}"></option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="imageFile" class="form-label">
+                        <i class="fas fa-image"></i> Image médicale
+                    </label>
+                    <div class="file-input-wrapper">
+                        <label for="imageFile" class="file-input-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Cliquez pour télécharger une image (optionnel)</span>
+                        </label>
+                        <input type="file" id="imageFile" name="imageFile" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="/patients" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Annuler
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Mettre à jour
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // File input label update
+        const fileInput = document.getElementById('imageFile');
+        const fileLabel = document.querySelector('.file-input-label');
+        
+        fileInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                fileLabel.innerHTML = `<i class="fas fa-check-circle"></i><span>${this.files[0].name}</span>`;
+            }
+        });
+    </script>
+</body>
+</html>

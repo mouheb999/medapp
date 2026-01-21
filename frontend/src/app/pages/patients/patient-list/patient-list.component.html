@@ -1,0 +1,99 @@
+<div *ngIf="successMessage" class="alert alert-success">
+  <i class="fas fa-check-circle"></i>
+  <span>{{ successMessage }}</span>
+</div>
+<div *ngIf="errorMessage" class="alert alert-danger">
+  <i class="fas fa-exclamation-circle"></i>
+  <span>{{ errorMessage }}</span>
+</div>
+
+<div class="page-header">
+  <h1 class="page-title">
+    <i class="fas fa-users"></i>
+    Patients
+  </h1>
+  <a routerLink="/patients/add" class="btn btn-primary">
+    <i class="fas fa-plus"></i> Ajouter un patient
+  </a>
+</div>
+
+<div *ngIf="!loading && patients.length > 0" class="card">
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th><i class="fas fa-user"></i> Nom</th>
+          <th><i class="fas fa-birthday-cake"></i> Âge</th>
+          <th><i class="fas fa-user-md"></i> Médecin assigné</th>
+          <th><i class="fas fa-image"></i> Image médicale</th>
+          <th><i class="fas fa-cogs"></i> Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of patients">
+          <td>
+            <strong>{{ p.nom }}</strong>
+          </td>
+          <td>{{ p.age }}</td>
+          <td>
+            <span *ngIf="p.medecin" class="badge badge-primary">
+              <i class="fas fa-stethoscope"></i>
+              {{ p.medecin.nom }}
+            </span>
+            <span *ngIf="!p.medecin" class="text-muted">
+              <i class="fas fa-minus-circle"></i> Non assigné
+            </span>
+          </td>
+          <td>
+            <img
+              *ngIf="p.imagePath"
+              [src]="getImageUrl(p.imagePath)"
+              class="patient-image"
+              alt="Image médicale"
+            />
+            <div *ngIf="!p.imagePath" class="no-image">
+              <i class="fas fa-image"></i>
+            </div>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <a
+                [routerLink]="['/patients', p.id]"
+                class="btn btn-secondary btn-sm"
+              >
+                <i class="fas fa-eye"></i> Voir
+              </a>
+              <a
+                [routerLink]="['/patients', p.id, 'edit']"
+                class="btn btn-primary btn-sm"
+              >
+                <i class="fas fa-edit"></i> Modifier
+              </a>
+              <button
+                (click)="deletePatient(p.id)"
+                class="btn btn-danger btn-sm"
+              >
+                <i class="fas fa-trash"></i> Supprimer
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div *ngIf="!loading && patients.length === 0" class="empty-state">
+  <i class="fas fa-users"></i>
+  <h3>Aucun patient enregistré</h3>
+  <p>Commencez par ajouter un patient à la base de données.</p>
+  <a routerLink="/patients/add" class="btn btn-primary mt-3">
+    <i class="fas fa-plus"></i> Ajouter un patient
+  </a>
+</div>
+
+<div *ngIf="loading" class="text-center mt-4">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Chargement...</span>
+  </div>
+</div>

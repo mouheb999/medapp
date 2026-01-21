@@ -1,0 +1,51 @@
+<nav class="navbar navbar-expand-lg navbar-dark" *ngIf="isAuthenticated && !isLoginPage">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/home">
+      <i class="fas fa-hospital"></i>
+      <span>MedApp</span>
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" routerLinkActive="active">
+            <i class="fas fa-home"></i> Accueil
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/medecins" routerLinkActive="active">
+            <i class="fas fa-user-md"></i> Médecins
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/patients" routerLinkActive="active">
+            <i class="fas fa-users"></i> Patients
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="javascript:void(0)" (click)="logout()">
+            <i class="fas fa-sign-out-alt"></i> Déconnexion
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <p>&copy; 2025 MedApp - Système de Gestion des Dossiers Médicaux | Version 1.0</p>
+</footer>
